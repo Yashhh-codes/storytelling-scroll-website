@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useScroll, useTransform, motion } from 'framer-motion';
 import styles from './ScrollytellingCanvas.module.css';
+import WordParticleText from './WordParticleText';
 
 const TOTAL_FRAMES = 240;
 
@@ -151,43 +152,49 @@ function StoryContent({ scrollYProgress }: { scrollYProgress: any }) {
   // Story beats synchronized with progress - added strict gaps and larger travel distance
   const heroOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0], { clamp: true });
   const heroY = useTransform(scrollYProgress, [0, 0.12], [0, -100]);
-  const heroDisplay = useTransform(scrollYProgress, (v: any) => v > 0.12 ? "none" : "flex");
+  const heroVisibility = useTransform(scrollYProgress, (v: any) => v > 0.12 ? "hidden" : "visible");
 
   const engineeringOpacity = useTransform(scrollYProgress, [0.18, 0.28, 0.35, 0.42], [0, 1, 1, 0], { clamp: true });
   const engineeringX = useTransform(scrollYProgress, [0.18, 0.28, 0.35, 0.42], [-100, 0, 0, -100]);
-  const engineeringDisplay = useTransform(scrollYProgress, (v: any) => (v < 0.18 || v > 0.42) ? "none" : "flex");
+  const engineeringVisibility = useTransform(scrollYProgress, (v: any) => (v < 0.18 || v > 0.42) ? "hidden" : "visible");
 
   const noiseOpacity = useTransform(scrollYProgress, [0.48, 0.58, 0.65, 0.72], [0, 1, 1, 0], { clamp: true });
   const noiseX = useTransform(scrollYProgress, [0.48, 0.58, 0.65, 0.72], [100, 0, 0, 100]);
-  const noiseDisplay = useTransform(scrollYProgress, (v: any) => (v < 0.48 || v > 0.72) ? "none" : "flex");
+  const noiseVisibility = useTransform(scrollYProgress, (v: any) => (v < 0.48 || v > 0.72) ? "hidden" : "visible");
 
   const soundOpacity = useTransform(scrollYProgress, [0.77, 0.85, 0.9, 0.93], [0, 1, 1, 0], { clamp: true });
   const soundY = useTransform(scrollYProgress, [0.77, 0.85, 0.9, 0.93], [100, 0, 0, -100]);
-  const soundDisplay = useTransform(scrollYProgress, (v: any) => (v < 0.77 || v > 0.93) ? "none" : "flex");
+  const soundVisibility = useTransform(scrollYProgress, (v: any) => (v < 0.77 || v > 0.93) ? "hidden" : "visible");
 
   const finalOpacity = useTransform(scrollYProgress, [0.96, 1], [0, 1], { clamp: true });
   const finalScale = useTransform(scrollYProgress, [0.96, 1], [0.9, 1]);
-  const finalDisplay = useTransform(scrollYProgress, (v: any) => v < 0.96 ? "none" : "flex");
+  const finalVisibility = useTransform(scrollYProgress, (v: any) => v < 0.96 ? "hidden" : "visible");
 
   return (
     <>
       {/* 0-15%: HERO */}
-      <motion.div className={styles.storySection} style={{ opacity: heroOpacity, y: heroY, display: heroDisplay }}>
-        <h1 className={styles.heroTitle}>Sony WH-1000XM6</h1>
+      <motion.div className={styles.storySection} style={{ opacity: heroOpacity, y: heroY, visibility: heroVisibility as any }}>
+        <h1 className={styles.heroTitle} style={{ height: 'auto', width: '100%', maxWidth: '1200px', display: 'flex', justifyContent: 'center' }}>
+          <WordParticleText text="Sony WH-1000XM6" fontSize={80} />
+        </h1>
         <p className={styles.heroSubtitle}>Silence, perfected.</p>
         <p className={styles.heroDetail}>Flagship wireless noise cancelling, re-engineered for a world that never stops.</p>
       </motion.div>
 
       {/* 15-40%: ENGINEERING REVEAL */}
-      <motion.div className={`${styles.storySection} ${styles.left}`} style={{ opacity: engineeringOpacity, x: engineeringX, display: engineeringDisplay }}>
-        <h2 className={styles.sectionTitle}>Precision-engineered for silence.</h2>
+      <motion.div className={`${styles.storySection} ${styles.left}`} style={{ opacity: engineeringOpacity, x: engineeringX, visibility: engineeringVisibility as any }}>
+        <h2 className={styles.sectionTitle} style={{ height: 'auto', width: '100%', display: 'flex', justifyContent: 'flex-start' }}>
+          <WordParticleText text="Precision-engineered for silence." fontSize={52} />
+        </h2>
         <p className={styles.sectionBody}>Custom drivers, sealed acoustic chambers, and optimized airflow deliver studio-grade clarity.</p>
         <p className={styles.sectionBody}>Every component is tuned for balance, power, and comfort—hour after hour.</p>
       </motion.div>
 
       {/* 40-65%: NOISE CANCELLING */}
-      <motion.div className={`${styles.storySection} ${styles.right}`} style={{ opacity: noiseOpacity, x: noiseX, display: noiseDisplay }}>
-        <h2 className={styles.sectionTitle}>Adaptive noise cancelling, redefined.</h2>
+      <motion.div className={`${styles.storySection} ${styles.right}`} style={{ opacity: noiseOpacity, x: noiseX, visibility: noiseVisibility as any }}>
+        <h2 className={styles.sectionTitle} style={{ height: 'auto', width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
+          <WordParticleText text="Adaptive noise cancelling, redefined." fontSize={48} />
+        </h2>
         <ul className={styles.featureList}>
           <li>Multi-microphone array listens in every direction.</li>
           <li>Real-time noise analysis adjusts to your environment.</li>
@@ -196,15 +203,19 @@ function StoryContent({ scrollYProgress }: { scrollYProgress: any }) {
       </motion.div>
 
       {/* 65-85%: SOUND QUALITY */}
-      <motion.div className={styles.storySection} style={{ opacity: soundOpacity, y: soundY, display: soundDisplay }}>
-        <h2 className={styles.sectionTitle}>Immersive, lifelike sound.</h2>
+      <motion.div className={styles.storySection} style={{ opacity: soundOpacity, y: soundY, visibility: soundVisibility as any }}>
+        <h2 className={styles.sectionTitle} style={{ height: 'auto', width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <WordParticleText text="Immersive, lifelike sound." fontSize={52} />
+        </h2>
         <p className={styles.sectionBody}>High-performance drivers unlock detail, depth, and texture in every track.</p>
         <p className={styles.sectionBody}>AI-enhanced upscaling restores clarity to compressed audio, so every note feels alive.</p>
       </motion.div>
 
       {/* 85-100%: REASSEMBLY & CTA */}
-      <motion.div className={styles.storySection} style={{ opacity: finalOpacity, scale: finalScale, display: finalDisplay }}>
-        <h2 className={styles.finalTitle}>Hear everything. <br/> Feel nothing else.</h2>
+      <motion.div className={styles.storySection} style={{ opacity: finalOpacity, scale: finalScale, visibility: finalVisibility as any }}>
+        <h2 className={styles.finalTitle} style={{ height: 'auto', width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <WordParticleText text="Hear everything. Feel nothing else." fontSize={72} />
+        </h2>
         <p className={styles.finalSubtitle}>WH-1000XM6. Designed for focus, crafted for comfort.</p>
         <div className={styles.actionGroup}>
           <button className={styles.primaryCta}>Experience WH-1000XM6</button>
