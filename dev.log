@@ -1,0 +1,17 @@
+
+> temp_app@0.1.0 dev
+> next dev -p 3003
+
+Γû▓ Next.js 16.2.2 (Turbopack)
+- Local:         http://localhost:3003
+- Network:       http://192.168.1.5:3003
+Γ£ô Ready in 895ms
+Γ¿» Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          11580
+- Dir:          C:\Users\Dell\OneDrive\Desktop\3d portfolio website
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 11580 /F to stop it.
+[?25h
